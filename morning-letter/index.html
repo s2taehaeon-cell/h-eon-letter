@@ -23,7 +23,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e5ac68;outline-offset:5p
 .paper p{margin:0 0 15px;word-break:keep-all}
 .paper .sign{text-align:right;margin:23px 0 0}
 .music{margin:24px auto 0;width:min(100%,410px);text-align:center}
-.music iframe{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:8px;background:#271c2a}
+.music audio{display:block;width:100%;margin:0 auto}
 .music p{margin:8px 0;font:14px/1.55 system-ui,sans-serif}
 .music a{color:#f6dfc7}
 .replay{display:block;margin:22px auto 0;padding:8px 20px;background:#422b3e;border:1px solid #c29781;color:var(--paper);border-radius:999px}
@@ -63,10 +63,10 @@ body{background:radial-gradient(ellipse at 69% 8%,#b98059 0%,transparent 44%),ra
 <p class="sign">해온 드림</p>
 </article>
 <div class="music">
-<p>La Vie en Rose · 101 Strings Orchestra</p>
-<iframe id="player" title="La Vie en Rose · 101 Strings Orchestra" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+<p>Parisian · Kevin MacLeod</p>
+<audio id="player" controls preload="auto" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Parisian.mp3"></audio>
 <p id="status" role="status"></p>
-<p><a href="https://www.youtube.com/watch?v=fZdvs_HzXdk" target="_blank" rel="noopener">YouTube에서 같은 연주 듣기</a></p>
+<p><a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1100120">음악 출처</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>
 <button id="replay" class="replay" type="button">다시 보기</button>
 </section>
@@ -75,82 +75,38 @@ body{background:radial-gradient(ellipse at 69% 8%,#b98059 0%,transparent 44%),ra
 const outside = document.querySelector('#outside');
 const inside = document.querySelector('#inside');
 const openButton = document.querySelector('#open');
-const frame = document.querySelector('#player');
+const player = document.querySelector('#player');
 const status = document.querySelector('#status');
-const url = new URL('https://www.youtube.com/embed/fZdvs_HzXdk');
-url.search = new URLSearchParams({
-  enablejsapi: '1', playsinline: '1', origin: location.origin
-});
-
-let player;
-let ready = false;
-let opened = false;
-let playbackCheck;
-
-function showPlaybackHelp() {
-  if (opened) status.textContent = '카드 안에서 음악이 시작되지 않았어요. 아래 링크에서 같은 연주를 들으실 수 있어요.';
-}
-
-function startMusic() {
-  if (ready) player.playVideo();
-  clearTimeout(playbackCheck);
-  playbackCheck = setTimeout(() => {
-    if (!ready || player.getCurrentTime() <= 0) showPlaybackHelp();
-  }, 4500);
-}
-
-window.onYouTubeIframeAPIReady = () => {
-  player = new YT.Player(frame, {
-    events: {
-      onReady() {
-        ready = true;
-        if (opened) startMusic();
-      },
-      onStateChange(event) {
-        if (event.data === YT.PlayerState.PLAYING) status.textContent = '';
-      },
-      onAutoplayBlocked: showPlaybackHelp,
-      onError: showPlaybackHelp
-    }
-  });
-};
+let playAttempt = 0;
+player.volume = 0.7;
 
 openButton.addEventListener('click', () => {
-  opened = true;
+  const attempt = ++playAttempt;
+  player.play().catch(() => {
+    if (attempt === playAttempt) {
+      status.textContent = '음악이 시작되지 않았어요. 재생 버튼을 눌러 주세요.';
+    }
+  });
   outside.hidden = true;
   inside.hidden = false;
-  startMusic();
   document.querySelector('#heading').focus({preventScroll:true});
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
+});
+
+player.addEventListener('playing', () => {
+  status.textContent = '';
 });
 
 document.querySelector('#replay').addEventListener('click', () => {
-  opened = false;
-  clearTimeout(playbackCheck);
-  if (ready) {
-    player.pauseVideo();
-    player.seekTo(0,true);
-  }
+  playAttempt += 1;
+  player.pause();
+  player.currentTime = 0;
   status.textContent = '';
   inside.hidden = true;
   outside.hidden = false;
   openButton.focus({preventScroll:true});
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 });
-
-if (location.protocol === 'file:') {
-  frame.hidden = true;
-  window.onYouTubeIframeAPIReady = undefined;
-  openButton.addEventListener('click', () => {
-    clearTimeout(playbackCheck);
-    status.textContent = '다운로드한 카드에서는 아래 링크에서 지정곡을 들으실 수 있어요.';
-  });
-} else {
-  frame.src = url.href;
-  const api = document.createElement('script');
-  api.src = 'https://www.youtube.com/iframe_api';
-  document.head.append(api);
-}
 </script>
 </body>
 </html>
