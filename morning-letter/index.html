@@ -30,6 +30,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #e5ac68;outline-offset:5p
 #inside:not([hidden]){animation:lift .45s ease-out}
 @keyframes lift{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#inside:not([hidden]){animation:none}}
+
+body{background:radial-gradient(ellipse at 69% 8%,#b98059 0%,transparent 44%),radial-gradient(ellipse at 10% 80%,#69283f 0%,transparent 52%),linear-gradient(145deg,#38252e,#201a24 76%)}
+.envelope{gap:14px;border:1px solid #bb925b;background:linear-gradient(142deg,#432b3b,#20191f 75%);box-shadow:inset 0 0 0 4px #2b2027,inset 0 0 0 5px #b5915d78,0 22px 60px #180b12b0}
+.envelope::before{background:linear-gradient(155deg,#775166,#33202f 67%);opacity:1;clip-path:polygon(0 0,100% 0,50% 55%)}
+.envelope::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(32deg,transparent 49.5%,#c19a6659 50%,transparent 50.5%),linear-gradient(-32deg,transparent 49.5%,#c19a6659 50%,transparent 50.5%)}
+.inscription{grid-row:1;color:#ffe2ab;text-shadow:0 2px 6px #140910}
+.seal{width:56px;height:56px;border:3px double #ffdc8e;background:radial-gradient(circle at 34% 26%,#f5d18d,#a56d34 61%,#5c3425);box-shadow:0 0 0 2px #8a5e36,0 5px 12px #13070eb0;text-shadow:0 1px 1px #40231b}
+.paper{position:relative;border:1px solid #b08b55;outline:3px double #b08b55a8;outline-offset:-9px;background:radial-gradient(ellipse at 100% 0,#ebc798,transparent 55%),radial-gradient(ellipse at 0 95%,#f0d8b3,transparent 52%),#fff6e4}
+.paper h1{color:#672f42}
+.paper::before,.paper::after{position:absolute;inset-inline:15px;display:flex;justify-content:space-between;color:#946d3f;line-height:1;pointer-events:none}
+.paper::before{content:'❧                   ❧';white-space:pre;top:14px}
+.paper::after{content:'❧';text-align:center;bottom:13px;display:block}
 </style>
 </head>
 <body>
@@ -76,7 +88,7 @@ let opened = false;
 let playbackCheck;
 
 function showPlaybackHelp() {
-  if (opened) status.textContent = '음악이 들리지 않으면 플레이어의 재생 버튼이나 아래 링크를 이용해 주세요.';
+  if (opened) status.textContent = '카드 안에서 음악이 시작되지 않았어요. 아래 링크에서 같은 연주를 들으실 수 있어요.';
 }
 
 function startMusic() {
