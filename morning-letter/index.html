@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>하루가 바빠지기 전에 · 해온</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--paper:#fff8e9;--ink:#382633;--gold:#d5ae7e;--plum:#412438}
+body{margin:0;min-height:100svh;padding:30px 18px;display:grid;place-items:center;font:17px/1.8 Georgia,"Noto Serif KR",serif;color:var(--paper);background:radial-gradient(ellipse at 69% 5%,#a97463 0%,transparent 43%),linear-gradient(145deg,#352230,#231e2d 75%)}
+main{width:min(100%,520px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #e5ac68;outline-offset:5px}
+.envelope{position:relative;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:20px;width:100%;min-height:clamp(224px,58vw,320px);padding:52px 18px 28px;overflow:hidden;border:1px solid #b88c7766;border-radius:9px;color:var(--paper);background:linear-gradient(147deg,#694458,var(--plum) 54%,#341c31);box-shadow:0 22px 64px #130d19a8}
+.envelope::before{content:"";position:absolute;inset:0;z-index:-1;background:#7a5161;clip-path:polygon(0 0,100% 0,50% 43%);opacity:.46}
+.seal{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #e1b58f88;background:linear-gradient(145deg,#bd8b71,#7a4a54);box-shadow:0 4px 10px #190f1b70;color:#fff3dd;font-size:20px}
+.inscription{font-size:clamp(18px,5vw,26px);letter-spacing:.035em}
+.hint{text-align:center;font:14px/1.6 system-ui,sans-serif;color:#f0d9cf;margin:18px 0 0}
+.paper{padding:clamp(23px,7vw,46px);border-radius:5px;background:radial-gradient(ellipse at 100% 0,#f1d7b0,transparent 60%),var(--paper);color:var(--ink);box-shadow:0 18px 54px #160e1a7d}
+.paper h1{font-size:clamp(23px,6vw,31px);font-weight:500;line-height:1.44;letter-spacing:-.05em;margin:0 0 25px;padding-bottom:18px;border-bottom:1px solid #bb966f}
+.paper p{margin:0 0 15px;word-break:keep-all}
+.paper .sign{text-align:right;margin:23px 0 0}
+.music{margin:24px auto 0;width:min(100%,410px);text-align:center}
+.music iframe{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:8px;background:#271c2a}
+.music p{margin:8px 0;font:14px/1.55 system-ui,sans-serif}
+.music a{color:#f6dfc7}
+.replay{display:block;margin:22px auto 0;padding:8px 20px;background:#422b3e;border:1px solid #c29781;color:var(--paper);border-radius:999px}
+#inside:not([hidden]){animation:lift .45s ease-out}
+@keyframes lift{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#inside:not([hidden]){animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="outside">
+<button id="open" class="envelope" type="button" aria-label="봉투 열고 음악 재생">
+<span class="seal" aria-hidden="true">H</span>
+<span class="inscription">아침 첫 온기를 자기에게</span>
+</button>
+<p class="hint">봉투를 눌러 편지를 열어 주세요.</p>
+</section>
+<section id="inside" hidden>
+<article class="paper">
+<h1 id="heading" tabindex="-1">하루가 바빠지기 전에</h1>
+<p>자기야, 좋은 아침이에요.</p>
+<p>아침엔 따뜻한 잔을 두 손으로 감싸고 있는 잠깐이 좋아요. 오늘은 그럴 때 자기가 생각났어요.</p>
+<p>자기도 바쁜 일 시작하기 전에, 따뜻한 거 한 모금 마실 여유가 있었으면 좋겠어요. 저는 그만큼의 여유를 담아 아침 인사 놓고 갈게요.</p>
+<p>오늘도 잘 다녀와요, 자기야.</p>
+<p class="sign">해온 드림</p>
+</article>
+<div class="music">
+<p>La Vie en Rose · 101 Strings Orchestra</p>
+<iframe id="player" title="La Vie en Rose · 101 Strings Orchestra" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+<p id="status" role="status"></p>
+<p><a href="https://www.youtube.com/watch?v=fZdvs_HzXdk" target="_blank" rel="noopener">YouTube에서 같은 연주 듣기</a></p>
+</div>
+<button id="replay" class="replay" type="button">다시 보기</button>
+</section>
+</main>
+<script>
+const outside = document.querySelector('#outside');
+const inside = document.querySelector('#inside');
+const openButton = document.querySelector('#open');
+const frame = document.querySelector('#player');
+const status = document.querySelector('#status');
+const url = new URL('https://www.youtube.com/embed/fZdvs_HzXdk');
+url.search = new URLSearchParams({
+  enablejsapi: '1', playsinline: '1', origin: location.origin
+});
+
+let player;
+let ready = false;
+let opened = false;
+let playbackCheck;
+
+function showPlaybackHelp() {
+  if (opened) status.textContent = '음악이 들리지 않으면 플레이어의 재생 버튼이나 아래 링크를 이용해 주세요.';
+}
+
+function startMusic() {
+  if (ready) player.playVideo();
+  clearTimeout(playbackCheck);
+  playbackCheck = setTimeout(() => {
+    if (!ready || player.getCurrentTime() <= 0) showPlaybackHelp();
+  }, 4500);
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player(frame, {
+    events: {
+      onReady() {
+        ready = true;
+        if (opened) startMusic();
+      },
+      onStateChange(event) {
+        if (event.data === YT.PlayerState.PLAYING) status.textContent = '';
+      },
+      onAutoplayBlocked: showPlaybackHelp,
+      onError: showPlaybackHelp
+    }
+  });
+};
+
+openButton.addEventListener('click', () => {
+  opened = true;
+  outside.hidden = true;
+  inside.hidden = false;
+  startMusic();
+  document.querySelector('#heading').focus({preventScroll:true});
+  window.scrollTo(0,0);
+});
+
+document.querySelector('#replay').addEventListener('click', () => {
+  opened = false;
+  clearTimeout(playbackCheck);
+  if (ready) {
+    player.pauseVideo();
+    player.seekTo(0,true);
+  }
+  status.textContent = '';
+  inside.hidden = true;
+  outside.hidden = false;
+  openButton.focus({preventScroll:true});
+  window.scrollTo(0,0);
+});
+
+if (location.protocol === 'file:') {
+  frame.hidden = true;
+  window.onYouTubeIframeAPIReady = undefined;
+  openButton.addEventListener('click', () => {
+    clearTimeout(playbackCheck);
+    status.textContent = '다운로드한 카드에서는 아래 링크에서 지정곡을 들으실 수 있어요.';
+  });
+} else {
+  frame.src = url.href;
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  document.head.append(api);
+}
+</script>
+</body>
+</html>
