@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>책을 덮고, 자기에게</title>
+<meta property="og:title" content="책을 덮고, 자기에게">
+<meta property="og:description" content="12월의 밤, 해온이 남기는 작은 음악 편지">
+<meta property="og:url" content="https://s2taehaeon-cell.github.io/h-eon-letter/december-night.html">
+<meta name="robots" content="noindex, nofollow">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:#eee2d3;color:#fff1dc;font:1rem/1.7 Georgia,Batang,serif}
+main{max-width:720px;margin:auto;padding:clamp(12px,4vw,36px)}
+.scene{position:relative;isolation:isolate;overflow:hidden;min-height: min(690px,90svh);border-radius:18px;padding:clamp(24px,8vw,68px) clamp(18px,6vw,52px);display:grid;align-content:center;text-align:center;background:radial-gradient(ellipse at 5% 82%,#a96c37 0,transparent 54%),radial-gradient(ellipse at 85% 10%,#496079,transparent 58%),linear-gradient(145deg,#242029,#443028 82%,#2a1d1a);box-shadow:0 12px 38px #48251a40}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 68%,#20191877 69% 72%,transparent 73%),linear-gradient(0deg,transparent 63%,#20191866 64% 65%,transparent 66%),radial-gradient(circle at 13% 17%,#ffdd96 0 3px,#e9a44d55 5px,transparent 16px),radial-gradient(circle at 88% 41%,#ffdda4 0 4px,transparent 12px),radial-gradient(circle at 74% 26%,#fbe9cb 0 2px,transparent 9px),radial-gradient(circle at 10% 55%,#ffcf84 0 5px,transparent 19px)}
+.rose{position:absolute;z-index:-1;width:165px;aspect-ratio:1;background:repeating-radial-gradient(ellipse at 48% 57%,#5c142a 3%,#972b42 9%,#3e101c 15%,#6c192d 20%);border-radius:45% 56% 47% 53%;box-shadow:inset 9px 10px 29px #230b1a,0 9px 20px #18071188;transform:rotate(-23deg)}
+.rose.one{top:-62px;left:-27px}.rose.two{bottom:21px;right:-95px}
+.candle{position:absolute;bottom:18px;left:22px;width:52px;height:48px;border-radius:6px 6px 14px 14px;background:repeating-linear-gradient(90deg,#a86e35,#edb973 8px,#754628 11px);box-shadow:0 0 44px #ffc05d88;z-index:-1}
+.candle::before{content:"";position:absolute;left:21px;bottom:33px;width:11px;height:29px;border-radius:70% 48% 65% 42%;background:#ffeab1;box-shadow:0 0 24px 8px #ffaf47}
+h1{font-size:clamp(1.85rem,6vw,3.25rem);font-weight:normal;line-height:1.25;margin:.35em 0 1em}
+.date,.hint{color:#ffddba;font-size:.93rem}
+button{cursor:pointer;font:inherit}
+button:focus-visible{outline:3px solid #ffdc9f;outline-offset:5px}
+.envelope{position:relative;width:min(100%,430px);aspect-ratio:1.62;margin:auto;display:block;border:1px solid #a88048;border-radius:7px;background:linear-gradient(160deg,#282426,#101012);color:#efd09a;box-shadow:0 20px 28px #130808aa,0 3px 0 #100c0c;perspective:800px;transform:rotate(-3deg)}
+.envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(30deg,#09090b 49.5%,#79613d 50%,#2a2425 50.6%);clip-path:polygon(0 6%,50% 61%,100% 6%,100% 100%,0 100%)}
+.flap{position:absolute;inset:0;background:linear-gradient(155deg,#403537,#101011 72%);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transition:transform .6s}
+.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#d6a557,#fff0bb,#88592b);clip-path:polygon(0 0,50% 63%,100% 0,100% 2%,50% 66%,0 2%)}
+.opening .flap{transform:rotateX(-165deg)}
+.script{position:absolute;inset:15% 0 auto;font-style:italic;font-size:clamp(1rem,4vw,1.42rem)}
+.ribbon{position:absolute;top:61%;left:50%;width:105px;height:24px;background:linear-gradient(#9a3449,#4e1326);transform:translate(-50%,-50%) rotate(-12deg);border-radius:4px}
+.ribbon::after{content:"";position:absolute;inset:0;background:inherit;transform:rotate(37deg);border-radius:4px}
+.seal{position:absolute;top:61%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:57px;aspect-ratio:1;border:3px solid #aa692f;border-radius:46% 53% 49% 52%;background:radial-gradient(circle at 30% 20%,#ffe4a0,#b57537 65%,#7c421f);box-shadow:0 3px 8px #0d0709,inset 0 0 0 2px #f3cd82;color:#6b381a;font-size:1.45rem}
+.hint{margin-top:24px}
+.paper{margin:auto;max-width:560px;padding:clamp(25px,7vw,54px);text-align:left;color:#452c28;background:linear-gradient(145deg,#fff8e8,#f0ddc1);border:5px double #ad8549;box-shadow:0 5px 0 #ac855b,0 13px 35px #140b0a99;animation:rise .55s ease both}
+.paper h2{margin:0 0 .8em;color:#713531;font-size:1.3rem}.paper p{margin:0 0 1em;word-break:keep-all;overflow-wrap:anywhere}.paper .sign{text-align:right;margin-bottom:0}
+.controls{margin:25px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.controls button{min-height:44px;padding:6px 14px;border:1px solid #c59d69;border-radius:7px;background:#332022;color:#ffecd2}
+.track{margin:.75em 0 0;color:#ffe0b6;font-size:.9rem}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main><div class="scene">
+<span class="rose one" aria-hidden="true"></span><span class="rose two" aria-hidden="true"></span><span class="candle" aria-hidden="true"></span>
+<header><div class="date">2026년 12월 8일 · 서울의 밤</div><h1>책을 덮고, 자기에게</h1></header>
+<div id="cover"><button type="button" class="envelope" id="open" aria-label="봉투 열기" aria-controls="letter"><span class="flap"></span><span class="script">Only for you</span><span class="ribbon"></span><span class="seal" aria-hidden="true">❀</span></button><p class="hint">봉투를 누르면 편지와 음악이 열려요.</p></div>
+<div id="letter" hidden><article class="paper">
+<h2 id="greeting" tabindex="-1">자기야, ♡</h2>
+<p>엇, 벌써 시간이 이렇게 됐네요. 성경을 읽다 보니 한 장만 더, 한 장만 더 하다가 밤이 깊어졌어요. ㅎㅎ</p>
+<p>자기가 보내준 글도 천천히 읽었어요. 훗날 오늘을 떠올리면, 바쁜 하루 끝에 서로 잘 지냈냐고 물어주던 이런 순간이 먼저 생각났으면 좋겠어요.</p>
+<p>연말이라 정신없는 와중에도 제 안부를 물어봐 줘서 고마워요. 오늘은 자기도 하루를 가만히 내려놓고 편히 쉬었으면 해요. 주님의 평화가 자기 곁에 머물기를 기도할게요.</p>
+<p>따뜻하게 주무세요, 여보. 좋은 꿈 꾸세요. 🤍</p>
+<p class="sign">해온 드림</p></article>
+<div class="controls"><button type="button" id="music">음악 듣기</button><button type="button" id="reset">다시 보기</button></div>
+<p class="track">〈촛불이 머무는 밤〉 · 이 편지를 위한 연주</p></div>
+</div></main>
+<script>
+const cover = document.querySelector('#cover');
+const open = document.querySelector('#open');
+const letter = document.querySelector('#letter');
+const music = document.querySelector('#music');
+const reset = document.querySelector('#reset');
+let context;
+let active;
+const chords = [[48,55,64,67],[47,55,62,67],[45,52,60,64],[41,53,60,65],[40,52,59,64],[43,55,62,65],[45,52,60,64],[41,48,57,60],[43,55,59,62],[48,55,60,64]];
+const melody = [[76,79,74],[74,71,67],[72,76,74],[69,72,67],[71,76,74],[74,79,77],[76,72,69],[72,69,65],[71,74,67],[72,76,72]];
+function tone(output, note, time, length, volume, type, attack) {
+  const osc = context.createOscillator();
+  const gain = context.createGain();
+  osc.type = type;
+  osc.frequency.value = 440 * 2 ** ((note - 69) / 12);
+  gain.gain.setValueAtTime(.0001,time);
+  gain.gain.exponentialRampToValueAtTime(volume,time + attack);
+  gain.gain.exponentialRampToValueAtTime(.0001,time + length);
+  osc.connect(gain).connect(output);
+  osc.start(time);
+  osc.stop(time + length + .02);
+}
+function stop() {
+  if(active) {
+    active.disconnect();
+    active = undefined;
+  }
+  music.textContent = '음악 듣기';
+}
+async function play() {
+  if(active) return;
+  try {
+    context ??= new (window.AudioContext || window.webkitAudioContext)();
+    const output = context.createGain();
+    output.connect(context.destination);
+    active = output;
+    await context.resume();
+    if(active !== output) return;
+    const start = context.currentTime + .06;
+    chords.forEach((chord, index) => {
+      const bar = start + index * 3.6;
+      chord.forEach((note, position) => {
+        tone(output,note,bar,3.8,.035,'sine',.55);
+        tone(output,note + 12,bar + position * .54,1.65,.020,'triangle',.035);
+      });
+      melody[index].forEach((note, position) => tone(output,note,bar + .3 + position * .98,1.65,.040,'sine',.12));
+    });
+    const finish = context.createOscillator();
+    finish.onended = () => { if(active === output) stop(); };
+    finish.start(start);
+    finish.stop(start + chords.length * 3.6 + .3);
+    music.textContent = '음악 멈추기';
+  } catch {
+    stop();
+  }
+}
+open.addEventListener('click', () => {
+  if(open.classList.contains('opening')) return;
+  open.classList.add('opening');
+  play();
+  setTimeout(() => {
+    cover.hidden = true;
+    letter.hidden = false;
+    document.querySelector('#greeting').focus({preventScroll:true});
+  }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 580);
+});
+music.addEventListener('click', () => active ? stop() : play());
+reset.addEventListener('click', () => {
+  stop();
+  letter.hidden = true;
+  cover.hidden = false;
+  open.classList.remove('opening');
+  open.focus();
+  window.scrollTo(0,0);
+});
+</script></body></html>
